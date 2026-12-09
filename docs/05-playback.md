@@ -36,6 +36,11 @@ fetching it:
 Otherwise a station entry can make your client probe the user's router or
 local services. The same applies to `iconUrl`.
 
+Most audio libraries follow redirects on their own, where you cannot check
+them. So resolve the URL yourself first: request it with your own HTTP client,
+follow redirects manually (checking each hop as above), unwrap `.pls`/`.m3u`
+files, and hand the library only the final URL.
+
 ## The stream proxy
 
 When a stream cannot be played directly — the user's network blocks the port
@@ -84,7 +89,7 @@ No key needed.
 |---|---|
 | `title` | the current `StreamTitle`, cleaned of control characters and capped at 200 characters; `null` if unknown |
 | `stationName` | the stream's own name for itself (`icy-name`), may be `null` |
-| `bitrate` | from `icy-br`, as a **string**, may be `null` |
+| `bitrate` | from `icy-br`, a **number** in kbit/s, may be `null` |
 | `format` | `MP3`, `AAC`, `OGG`, `Opus`, `FLAC` or `null` |
 
 How to use it:
@@ -96,6 +101,10 @@ How to use it:
   station probably has no titles: stop and show just the station name.
 - HLS streams usually have no ICY titles; this endpoint returns nothing useful
   for them.
+- Ogg and FLAC streams carry their titles inside the audio (Vorbis comments,
+  sent again at each song change), not as ICY metadata. This endpoint returns
+  their `stationName`, `bitrate` and `format`, but `title` stays `null`. If you
+  want titles for them, read the tags your decoder reports.
 - `title` is text from a third party. Display it as plain text, never as
   markup.
 - `403 { "error": "Blocked target" }` means the URL points somewhere not allowed.

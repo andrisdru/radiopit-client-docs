@@ -40,7 +40,7 @@ Both roles start here. Until you send it you receive none of the messages below.
 |---|---|
 | `deviceId` | 8–64 characters of `A–Z a–z 0–9 _ -`. **Generate it once and save it**; reuse it on every start. A reconnect with the same id replaces the old entry instead of adding a ghost |
 | `name` | 1–40 characters, shown in the list. Make it recognisable: app name plus host name works well |
-| `kind` | `web`, `android` or `headless`. Desktop and box players without a RadioPit UI of their own should use **`headless`** |
+| `kind` | `web`, `android` or `headless`. `web` and `android` are the official apps; **every other client uses `headless`**, whether or not it has a window of its own |
 | `canPlay` | `true` if you are a player. `false` for a controller-only client — you will not appear as a target |
 
 The server answers with `DEVICES` (below), or with
@@ -128,6 +128,12 @@ stream that would not start — so the controller can show it.
 | `SET_EQ` | `{ "gains": [10 numbers, ±12 dB], "on": true }` | 10-band equalizer. Ignore it if you have none |
 | `SET_MODE` | `{ "mode": "normal" \| "bitperfect" }` | ignore unless you support bit-perfect output |
 | `SET_OUTPUT` | `{ "output": "…" }` | switch audio device by name. Ignore if you don't support it |
+
+The official web player ignores commands while it is itself controlling
+another device (its "Playing on…" is set to something other than "This
+browser"). It still appears in `DEVICES` with `canPlay: true` then, so a
+command you send it can be relayed and have no effect — if its state does
+not change, that is the likely reason.
 
 The server checks `params` before relaying, but check them again yourself —
 the sender is another client, not the server. Ignore actions you do not

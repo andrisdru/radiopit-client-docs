@@ -33,7 +33,7 @@ The server answers:
 | Reply | Meaning |
 |---|---|
 | `{ "type": "AUTH_OK", "protocol": 1 }` | signed in with the key. Library updates will arrive, and you may use [remote control](04-remote-control.md) |
-| `{ "type": "AUTH_OK" }` (no `protocol`) | the key was **not** accepted. You get library updates for `userId` but nothing else works. Treat it as a problem with the key |
+| `{ "type": "AUTH_OK" }` (no `protocol`) | the key was **not** accepted, and remote control will not work. Treat it as a problem with the key: ask the user for it again |
 | `{ "type": "AUTH_FAILED" }` | no usable key or id at all |
 
 Until `AUTH_OK` arrives, the server ignores everything else you send.

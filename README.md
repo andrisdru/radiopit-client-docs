@@ -52,7 +52,7 @@ curl -H "x-api-key: $KEY" https://api.radiopit.fm/api/stations
 
 # What is playing on a station right now.
 curl "https://api.radiopit.fm/api/icy-meta?url=https%3A%2F%2Fstream.radioparadise.com%2Fmp3-192"
-# {"title":"Artist - Song","stationName":"...","bitrate":"192","format":"MP3"}
+# {"title":"Artist - Song","stationName":"...","bitrate":192,"format":"MP3"}
 ```
 
 Play the station's `url` with any audio library that speaks HTTP streams and
