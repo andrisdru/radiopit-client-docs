@@ -62,8 +62,23 @@ i.e. the result of the [iTunes lookup](05-playback.md#cover-art). Anything else
 is refused with `400`. The usual flow: `POST` the row, run the iTunes lookup in
 parallel, then `PATCH` the art onto the `_id` you got back.
 
-## Not for you
+## Casting (only if your client is a Chromecast sender)
 
-`/api/history/cast-ticket`, `/api/history/cast` and `/api/history/cast/:id/art`
-exist for the Chromecast receiver, which cannot hold the user's key. A client
-that has the key has no use for them.
+`/api/history/cast` and `/api/history/cast/:id/art` are called by RadioPit's own Chromecast receiver
+(`https://radiopit.fm/cast-receiver.html`), never by a client. A client that casts to that receiver can however let the TV
+keep recording songs after the sender is closed:
+
+1. `POST /api/history/cast-ticket` with the user's key (body `{}`) returns `{ "ticket": "…", "expiresAt": "…" }`. The ticket can
+   only add history rows and expires on its own (about a day).
+2. Put it on the Cast **LOAD request**'s `customData` (not on `media.customData`, which is echoed to every sender that joins the
+   session): `{ "history": { "ticket", "stationId", "stationName", "stationUrl" } }`.
+3. Without a ticket the receiver plays normally and records nothing. Only send one when the user has history saving on.
+
+A sender that cannot reach the request object of its Cast library (RadioPit Desktop's Sharpcaster `LoadAsync` builds the
+request itself) has to send the LOAD message through the library's raw send. Otherwise it simply plays without a ticket.
+
+Other things the receiver expects, shared by the web player and the Android app: the LOAD's `contentId` is the station id,
+`contentUrl` is the stream, and https is required. Plain `http` streams, and HLS in general, go through the
+`/proxy`, `/hls-proxy`, `/aac-stream` and `/fmp4-stream` endpoints of `api.radiopit.fm` (all send `Access-Control-Allow-Origin: *`).
+The receiver application id is `CD1939E5`; a third-party client should register its own receiver, with Google's Default Media
+Receiver (`CC1AD845`) as the fallback.
