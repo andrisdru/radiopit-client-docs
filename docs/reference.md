@@ -31,6 +31,10 @@
 | `GET` | `/api/user/settings` | K → `{ vizMode, theme, saveHistory }` |
 | `PUT` | `/api/user/settings` | K — any subset of the three |
 
+A station may carry `autoAdded: true` (saved by the web player for a new
+visitor, not edited since). Don't send it yourself
+([why](02-library.md#station)).
+
 ## WebSocket `wss://api.radiopit.fm` — [chapters 3](03-live-sync.md), [4](04-remote-control.md)
 
 | Direction | `type` | `payload` |

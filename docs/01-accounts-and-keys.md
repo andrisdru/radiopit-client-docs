@@ -82,9 +82,11 @@ one. If you do offer "create a new account":
 - Expect `429` (see [rate limits](08-good-client.md#rate-limits)). It is
   limited to a handful of accounts per address per hour.
 
-An account that still holds only the starter stations and has not been used
-for two months is deleted, so a throwaway test account you make while
-developing may disappear. Add one station of your own and it stays.
+An account that has not been used for two months and holds nothing but what
+RadioPit put there is deleted. That means the starter stations, and any the web
+player saved for a new visitor that were never edited since (see
+[`autoAdded`](02-library.md#station)). So a throwaway test account you make
+while developing may disappear. Add one station of your own and it stays.
 
 ## Signing out
 

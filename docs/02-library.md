@@ -47,6 +47,7 @@ Every change you make here is pushed to the user's other devices over the
 | `order` | sort key within the whole library; lower first. Not guaranteed to be contiguous |
 | `codec`, `bitrate`, `lossless` | what the stream is, if known — for display only. `bitrate` in kbit/s. All may be `null`/`false` |
 | `streamInfoSource` | `"catalogue"` (from the station directory), `"stream"` (reported by a player that connected to it) or `null` |
+| `autoAdded` | usually absent. `true` on a station the web player saved for a new visitor, until a `PUT /api/stations/:id` edits it. Don't send it yourself: a station marked this way does not keep an idle account from being [deleted](01-accounts-and-keys.md#creating-an-account-post-apiauthgenerate) |
 
 Ignore fields you do not know, and do not fail on missing optional ones: new
 fields appear from time to time. `userId` and `__v` are internal.
