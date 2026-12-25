@@ -58,6 +58,27 @@ curl "https://api.radiopit.fm/api/icy-meta?url=https%3A%2F%2Fstream.radioparadis
 Play the station's `url` with any audio library that speaks HTTP streams and
 HLS, and you have a working client. Everything after this is about doing it well.
 
+## Open-source clients to learn from
+
+Three of RadioPit's own clients are open source. When a chapter leaves you
+wondering how something looks in practice, look at one that already does it:
+
+| | Built with | Look here for | Licence |
+|---|---|---|---|
+| [radiopit-android](https://github.com/andrisdru/radiopit-android) | Kotlin, Media3 | library, live sync, remote control and history in a full app, plus reconnecting on a bad mobile network | GPL-3.0 |
+| [radiopit-desktop](https://github.com/andrisdru/radiopit-desktop) | C#, Avalonia | a client first written from this guide alone, now with sync, remote control and history | GPL-3.0 |
+| [radiopit_mopidy](https://github.com/andrisdru/radiopit_mopidy) | Python | the smallest useful client: read the playlists and stations, and play them | Apache 2.0 |
+
+Two things to know before you copy code:
+
+- **Licences.** If you publish a client that contains code from the two GPL-3.0
+  apps, your client has to be GPL-3.0 as well. Reading them to see how
+  something works is fine for any project.
+- **Names and hosts.** Some of what they send is their own: an app of yours
+  registers with `kind` set to `headless`
+  ([Remote control](docs/04-remote-control.md)), and uses `api.radiopit.fm` even
+  where an older client still has the previous host name.
+
 ## Existing independent clients
 
 - [radiopittray](https://github.com/idovitz/radiopittray) — a Linux system-tray
