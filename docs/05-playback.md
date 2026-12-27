@@ -64,6 +64,13 @@ https://radiopit.fm/hls-proxy?url=<URL-encoded .m3u8 url>
 The same for HLS: it rewrites the playlist so that every segment and
 sub-playlist also goes through the proxy.
 
+Don't choose a decoder by the `Content-Type` of a proxied stream or segment.
+Both endpoints pass on the broadcaster's label when it is a known audio, video
+or playlist type. Any other label (some stations send good audio as
+`text/plain`) arrives as `application/octet-stream`. Such a stream can be
+perfectly playable: let your audio library detect the format from the data
+instead of refusing it.
+
 **Use the proxy as a fallback, not by default.** It is one small server paying
 for every byte you pull through it. Try the direct URL first; switch to the
 proxy when that fails, and remember per station that it needed it. Local or

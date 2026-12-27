@@ -66,7 +66,7 @@ Actions: `PLAY`, `PAUSE`, `SET_VOLUME {volume}`, `SET_STATION {stationId}`,
 | | | |
 |---|---|---|
 | `GET` | `/api/icy-meta?url=` | → `{ title, stationName, bitrate, format }`. Poll ≤ every 15 s |
-| `GET` | `https://radiopit.fm/proxy?url=` | stream relay — fallback only |
+| `GET` | `https://radiopit.fm/proxy?url=` | stream relay — fallback only. `application/octet-stream` can still be audio: detect the format from the data |
 | `GET` | `https://radiopit.fm/hls-proxy?url=` | HLS relay — fallback only |
 
 ## History — [chapter 6](06-history.md)
