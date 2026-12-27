@@ -79,6 +79,6 @@ request itself) has to send the LOAD message through the library's raw send. Oth
 
 Other things the receiver expects, shared by the web player and the Android app: the LOAD's `contentId` is the station id,
 `contentUrl` is the stream, and https is required. Plain `http` streams, and HLS in general, go through the
-`/proxy`, `/hls-proxy`, `/aac-stream` and `/fmp4-stream` endpoints of `api.radiopit.fm` (all send `Access-Control-Allow-Origin: *`).
+`/proxy`, `/hls-proxy`, `/aac-stream` and `/fmp4-stream` endpoints of `radiopit.fm` (successful replies all carry `Access-Control-Allow-Origin: *`).
 The receiver application id is `CD1939E5`; a third-party client should register its own receiver, with Google's Default Media
 Receiver (`CC1AD845`) as the fallback.

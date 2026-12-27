@@ -89,7 +89,7 @@ GET https://api.radiopit.fm/api/icy-meta?url=<URL-encoded stream url>
 No key needed.
 
 ```json
-{ "title": "Massive Attack - Teardrop", "stationName": "Radio Paradise", "bitrate": "192", "format": "MP3" }
+{ "title": "Massive Attack - Teardrop", "stationName": "Radio Paradise", "bitrate": 192, "format": "MP3" }
 ```
 
 | Field | |
