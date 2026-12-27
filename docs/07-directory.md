@@ -14,6 +14,9 @@ https://api.radiopit.fm/json
 
 No key needed.
 
+Users who would rather describe what they want than fill in a search form can
+use [Ask AI](#ask-ai-search-by-describing), at the end of this chapter.
+
 ## The endpoints
 
 ```
@@ -70,3 +73,118 @@ Take `name`, `url_resolved` (fall back to `url`) and `favicon`, and
   keystroke.
 - Always pass a `limit` (the apps use 30–100) and page with `offset`.
 - Cache the `tags`/`countries`/`languages` lists; they change once a day.
+
+## Ask AI: search by describing
+
+The user writes what they want to hear in their own words ("smooth jazz for a
+rainy evening") and gets a handful of stations, each with a short reason. It is
+optional: it can be switched off or change, so your client must work without it.
+
+### Is it on?
+
+```
+GET https://api.radiopit.fm/api/ai-search/status
+→ { "enabled": true }
+```
+
+No key needed. Ask once, at start-up or when your search screen opens, and hide
+the feature unless `enabled` is `true`.
+
+### Asking
+
+```sh
+curl -N https://api.radiopit.fm/api/ai-search \
+  -H "x-api-key: $KEY" -H "Content-Type: application/json" \
+  -d '{ "query": "smooth jazz for a rainy evening", "client": "other" }'
+```
+
+| Field | |
+|---|---|
+| `query` | required: the user's words, 1–200 characters |
+| `client` | which app is asking. Send `"other"`; the other names belong to RadioPit's own apps |
+| `web` | `false` searches the station directory only. Leave it out, and the web may be searched too when the directory comes up short |
+| `max` | the most stations you want back: 8 if left out, 16 at most. Getting fewer is normal |
+
+### Reading the answer
+
+The answer is a stream of Server-Sent Events. It usually takes a few seconds,
+sometimes up to a minute or so:
+
+```
+event: progress
+data: {"text":"Searching the catalogue…"}
+
+: ping
+
+event: result
+data: {"picks":[ … ],"message":"","finish":"results"}
+```
+
+| Event | Data | |
+|---|---|---|
+| `progress` | `{ text }` | any number of them; show `text` while the user waits |
+| `result` | `{ picks, message, finish }` | the answer; the stream ends |
+| `error` | `{ error }` | it failed; show `error`. The stream ends |
+
+- **`200` does not mean it worked**: a search can still fail after the stream
+  has started. Only a `result` event is an answer. If the stream ends without
+  a `result` or an `error`, treat that as a failure too.
+- **`EventSource` will not do**: it can neither `POST` nor send the key. Read the
+  response body as it arrives and split it at blank lines. A chunk can end
+  anywhere, even in the middle of a character.
+- Skip lines starting with `:`. One arrives every 15 seconds to keep the
+  connection open, so set your read timeout well above that. Skip events you do
+  not know.
+
+### The picks
+
+A pick is a station record like the directory's, with two more fields:
+
+```json
+{ "stationuuid": "…", "name": "…", "url": "…", "url_resolved": "…",
+  "favicon": "…", "codec": "MP3", "bitrate": 128, …,
+  "ai_source": "catalogue", "ai_why": "Slow, mellow jazz without talk." }
+```
+
+- `ai_source` is `"catalogue"` (from the directory) or `"web"` (found on the web;
+  the stream answered as audio when it was checked). A web pick has an empty
+  `stationuuid`, only the basic fields, and most of those are empty.
+- `ai_why` is the reason, and may be empty.
+- When `picks` is empty, show `message`. That can be empty as well, so have a
+  "nothing found, try other words" of your own.
+- `finish` is a short word for how the search ended: `results` when there are
+  picks, something else when there are none. You rarely need it.
+
+Suggestions can be wrong, so let the user listen and choose. Save the ones they
+pick like [any other result](#adding-a-result-to-the-library).
+
+### When it says no
+
+Before the stream starts, a refusal is ordinary JSON: `{ "error": "…" }`, often
+with a `code` naming the reason.
+
+| | |
+|---|---|
+| `400` | `query` is empty or too long |
+| `401` | no key, or an unknown one |
+| `429` | too many searches from this user or their network, or the service is busy |
+| `503` | switched off, or not available right now |
+
+`error` is written for the user (in English, like `text`), so show it.
+`Retry-After` gives the seconds to wait, when that is known. Do not retry by
+yourself; let the user ask again.
+
+### Before you add it
+
+- **Run it only when a person asks**: on a button or Enter. Never automatically,
+  in the background or per keystroke. Each user has a limited number of searches
+  per day, and everyone shares the same capacity.
+- **Close the connection when the user leaves** or cancels. That stops the
+  search on the server. It still counts as one of theirs.
+- **Tell users before they type** that their words are sent to an AI provider
+  (Anthropic), and that RadioPit keeps a record of the request, tied to their
+  account, for 90 days. Link to the [privacy policy](https://radiopit.fm/privacy/),
+  and ask them not to type anything personal. Send only what they typed.
+- **Treat `ai_why`, `message` and station names as untrusted text**: show them as
+  plain text, never as HTML or markup. Check the stream URLs
+  [like any other](05-playback.md#security-the-url-is-untrusted).

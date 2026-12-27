@@ -17,7 +17,7 @@ you will probably need it:
 | 4 | [Remote control](docs/04-remote-control.md) | appear in "Playing on…", or control other players |
 | 5 | [Playback](docs/05-playback.md) | actually play a stream, show the song title and cover art |
 | 6 | [Song history](docs/06-history.md) | write to and read the user's "recently heard" list |
-| 7 | [Station directory](docs/07-directory.md) | search ~60 000 stations to add new ones |
+| 7 | [Station directory](docs/07-directory.md) | search ~60 000 stations to add new ones, or let users describe what they want (Ask AI) |
 | 8 | [Being a good client](docs/08-good-client.md) | rate limits, what will never change, privacy, security |
 
 There is also a [quick start](#quick-start) below and a

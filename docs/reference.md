@@ -85,3 +85,14 @@ radio-browser compatible, under `/json`: `stations/search`, `stations/topvote/:n
 `stations/bycountryexact/:c`, `stations/bylanguageexact/:l`,
 `stations/byuuid/:uuid`, `stations/byurl?url=`, `tags`, `countries`,
 `languages`, `stats`.
+
+## Ask AI (optional) — [chapter 7](07-directory.md#ask-ai-search-by-describing)
+
+| | | |
+|---|---|---|
+| `GET` | `/api/ai-search/status` | → `{ enabled }`. Hide the feature unless `true` |
+| `POST` | `/api/ai-search` | K `{ query, client: "other", web?, max? }` → Server-Sent Events. Limited per day |
+
+Events: `progress { text }`, then one `result { picks, message, finish }` or
+`error { error }`. A pick is a directory record plus `ai_source` (`catalogue` or
+`web`) and `ai_why`. Refused before the stream: JSON `{ error, code? }`.

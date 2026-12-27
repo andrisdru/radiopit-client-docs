@@ -191,5 +191,5 @@ Every error is a status code with `{ "error": "…" }`:
 | `400` | a required field is missing or invalid |
 | `401` | no key, or an unknown one |
 | `404` | no such object in **this** account |
-| `429` | rate-limited (account creation only, today) |
+| `429` | rate-limited (today only account creation and [Ask AI](07-directory.md#ask-ai-search-by-describing)) |
 | `500` | server trouble; retry later with backoff |

@@ -21,6 +21,7 @@ touch, rather than block an anonymous address.
 | | Limit |
 |---|---|
 | `POST /api/auth/generate` | 10 accounts per hour per IP address, plus an overall hourly cap. `429` when exceeded |
+| `POST /api/ai-search` | a limited number of searches per day for each user, and a capacity everyone shares. `429` or `503` when exceeded |
 | everything else | no hard limit today. Please stay within the request rates below, so it can stay that way |
 
 Reasonable rates:
@@ -31,6 +32,7 @@ Reasonable rates:
 | `/api/icy-meta` | every 15 s, only while playing, only for the playing station |
 | `PING` on the WebSocket | every 25 s |
 | `/json` directory | on user action |
+| `/api/ai-search` | only when a person asks, one at a time, never retried automatically ([more](07-directory.md#before-you-add-it)) |
 | retries after an error | exponential backoff, starting at 1 s, capped at a minute or more |
 
 ## What will not change
@@ -52,6 +54,10 @@ Will change, but only by **adding**: new fields on objects, new WebSocket
 message types, new remote-control actions, a higher `protocol` number. A
 client that ignores what it doesn't know will keep working.
 
+[Ask AI](07-directory.md#ask-ai-search-by-describing) is not on the stable list on
+purpose: it may change or be switched off. Check its status first, and work
+without it.
+
 Remote control is the youngest part and the most likely to grow. Anything
 removed or changed incompatibly will be announced in this repository first.
 
@@ -63,8 +69,8 @@ removed or changed incompatibly will be announced in this repository first.
 - [ ] Station URLs and logo URLs are checked before fetching: `http(s)` only,
       no local or private addresses, at every redirect
       ([why](05-playback.md#security-the-url-is-untrusted))
-- [ ] Song titles, station names and playlist names are shown as plain text,
-      never interpreted as HTML or markup
+- [ ] Song titles, station names, playlist names and everything Ask AI returns
+      are shown as plain text, never interpreted as HTML or markup
 - [ ] Remote commands are validated again on your side, and unknown ones ignored
 - [ ] The user can turn incoming remote control off
 
@@ -81,3 +87,7 @@ documentation.
 Your client may talk to others too — the radio stations themselves (who see
 the listener's IP address, as with any radio player) and Apple, if you look up
 cover art. Tell your users which ones.
+
+If you offer Ask AI, say so before the user types: their words go to an AI
+provider, and a record is kept for 90 days
+([what to tell them](07-directory.md#before-you-add-it)).
