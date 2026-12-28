@@ -88,6 +88,10 @@ Your client may talk to others too — the radio stations themselves (who see
 the listener's IP address, as with any radio player) and Apple, if you look up
 cover art. Tell your users which ones.
 
+If your client takes part in [remote control](04-remote-control.md), RadioPit
+records its connections and the commands it sends, with the IP address, for 90
+days. The privacy policy describes this under "Connected devices".
+
 If you offer Ask AI, say so before the user types: their words go to an AI
 provider, and a record is kept for 90 days
 ([what to tell them](07-directory.md#before-you-add-it)).

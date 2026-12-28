@@ -9,6 +9,9 @@
 | `GET` | `/api/auth/validate` | K → `{ valid, userId, playlistToken }` |
 | `POST` | `/api/auth/generate` | → `201 { apiKey, userId, playlistToken }`. Rate-limited |
 
+No request deletes an account
+([what to tell users](01-accounts-and-keys.md#deleting-an-account)).
+
 ## Library — [chapter 2](02-library.md)
 
 | | | |

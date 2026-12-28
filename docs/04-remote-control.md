@@ -8,8 +8,13 @@ Your client can take part in either role, or both:
 - a **controller** — lists the other players and sends them commands.
 
 It all happens on the [WebSocket](03-live-sync.md), after an `AUTH_OK` that
-carries `protocol >= 1`. Nothing is stored on the server: a device exists for
-exactly as long as its socket is open and pinging.
+carries `protocol >= 1`. Devices are not saved in the account: a device exists
+for exactly as long as its socket is open and pinging.
+
+RadioPit does keep a record, for 90 days, of when a device registers and
+disconnects and which commands it sends. The record is tied to the account and
+includes the IP address, but not the device's name or what is played
+([more about privacy](08-good-client.md#privacy)).
 
 ## Overview
 

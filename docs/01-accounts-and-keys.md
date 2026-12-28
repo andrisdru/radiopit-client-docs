@@ -93,3 +93,12 @@ while developing may disappear. Add one station of your own and it stays.
 There is nothing to tell the server: forget the key locally and close the
 WebSocket. A key cannot be revoked or rotated, so "sign out on all devices"
 does not exist.
+
+## Deleting an account
+
+There is no request for this, so do not offer a button that claims to do it.
+Send users who ask to
+[Delete Your Account](https://radiopit.fm/privacy/#delete-account) in the
+privacy policy, which says how to ask RadioPit and what is deleted. They need
+their key for it, so let them see and copy it in your client. The account is
+shared by every client they use, and deleting it cannot be undone.
