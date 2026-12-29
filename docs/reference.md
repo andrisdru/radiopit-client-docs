@@ -94,7 +94,7 @@ Common tags match under several spellings (`hiphop` = `hip hop`), so a result's
 
 A search for one common genre in `tagList` by votes, with `hidebroken=true`,
 `limit=30` and no other filter, comes ordered by how well stations fit the genre
-and ends after at most 300; another `limit` gives the plain vote order
+and ends after about 300 at most; another `limit` gives the plain vote order
 ([details](07-directory.md#where-it-differs-from-radio-browser)).
 
 ## Ask AI (optional) — [chapter 7](07-directory.md#ask-ai-search-by-describing)
