@@ -48,6 +48,12 @@ curl 'https://api.radiopit.fm/json/stations/byurl?url=https%3A%2F%2Fstream.radio
 
 - **Multi-word names match word by word.** `name=paradise radio` finds "Radio
   Paradise": each word must appear somewhere in the name, in any order.
+- **Common tags match under several spellings.** `hiphop`, `hip-hop` and
+  `hip hop` find the same stations; so do `80s` and `1980s`, `lofi` and `lo-fi`,
+  `dnb` and `drum and bass`, and a few more. This holds for `tag`, `tagList`,
+  `bytag` and `bytagexact`. A station's own `tags` field may therefore show
+  another spelling than the one you asked for, so don't filter the results by
+  that tag again. `/json/tags` still lists and counts each spelling by itself.
 - **A `lossless` tag.** `/json/stations/bytagexact/lossless` lists stations
   judged lossless (FLAC, or high-bitrate Ogg/FLAC); the tag appears in
   `/json/tags` but not in each station's own `tags` field.

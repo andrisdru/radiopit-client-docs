@@ -89,6 +89,9 @@ radio-browser compatible, under `/json`: `stations/search`, `stations/topvote/:n
 `stations/byuuid/:uuid`, `stations/byurl?url=`, `tags`, `countries`,
 `languages`, `stats`.
 
+Common tags match under several spellings (`hiphop` = `hip hop`), so a result's
+`tags` may show another one than you asked for.
+
 ## Ask AI (optional) — [chapter 7](07-directory.md#ask-ai-search-by-describing)
 
 | | | |
