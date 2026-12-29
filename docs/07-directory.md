@@ -57,8 +57,16 @@ curl 'https://api.radiopit.fm/json/stations/byurl?url=https%3A%2F%2Fstream.radio
 - **A `lossless` tag.** `/json/stations/bytagexact/lossless` lists stations
   judged lossless (FLAC, or high-bitrate Ogg/FLAC); the tag appears in
   `/json/tags` but not in each station's own `tags` field.
-- **`byurl`** is RadioPit's addition: exact match on the station's `url` or
-  `url_resolved`. `400` if `url` is empty or over 2048 characters.
+- **One search does not come in vote order.** `stations/search` with
+  `order=votes&reverse=true&hidebroken=true&limit=30`, one common genre in
+  `tagList` (such as `jazz`, `pop` or `80s`) and nothing else but an `offset`
+  gives the list behind the genre picker in RadioPit's own apps. Stations that
+  fit the genre best come first, Christmas channels and second qualities of the
+  same station are left out, and the list ends after at most 300 stations. For
+  all stations in plain vote order, use another `limit`, such as 50.
+- **`byurl` looks at both addresses**: an exact match on the station's `url` or
+  its `url_resolved`, where radio-browser compares only `url`. `400` if `url` is
+  empty or over 2048 characters.
 - **Read-only.** Voting, click counting and adding stations do not exist here.
   Do those on radio-browser itself, if at all.
 - `/json/stats` has an extra `last_sync` field.
